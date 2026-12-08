@@ -2,8 +2,21 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: webapp
-  namespace: dev
 spec:
   containers:
-    - name: webapp
+    - name: frontend
       image: richardchesterwood/k8s-fleetman-webapp-angular:release0-arm64
+      ports:
+        - containerPort: 80
+      env:
+        - name: DBUSERNAME
+          value: admin
+        - name: DBPASSWORD
+          value: admin
+      resources:
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
