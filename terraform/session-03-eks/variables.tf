@@ -40,7 +40,7 @@ variable "cluster_admin_arns" {
   type = list(string)
   default = [
     "arn:aws:iam::528757789708:user/trannam",
-    "arn:aws:iam::528757789708:user/terraform"
+    "arn:aws:iam::528757789708:user/cli"
   ]
   description = "IAM user or role ARNs to grant EKS cluster-admin access. e.g. [\"arn:aws:iam::123456789012:user/alice\"]"
 }
