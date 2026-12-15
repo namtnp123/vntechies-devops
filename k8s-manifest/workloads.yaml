@@ -89,7 +89,7 @@ spec:
   selector:
     matchLabels:
       app: webapp
-  replicas: 3
+  replicas: 10
   template: # template for the pods
     metadata:
       labels:
