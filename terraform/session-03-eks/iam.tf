@@ -267,6 +267,9 @@ resource "aws_iam_policy" "aws_lb_controller" {
           "elasticloadbalancing:AddListenerCertificates",
           "elasticloadbalancing:RemoveListenerCertificates",
           "elasticloadbalancing:ModifyRule",
+          # Needed when several Ingresses share one ALB (group.name) so the
+          # controller can reorder listener rule priorities.
+          "elasticloadbalancing:SetRulePriorities",
         ]
         Resource = "*"
       },
