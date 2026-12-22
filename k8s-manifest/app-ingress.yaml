@@ -9,6 +9,9 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/ssl-redirect: "443"
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-1:528757789708:certificate/3762b2ea-66df-47e6-8208-393540ff1b8e
+    # Share one ALB with the ArgoCD ingress (different namespace); routed by host.
+    alb.ingress.kubernetes.io/group.name: main
+    alb.ingress.kubernetes.io/group.order: "100"
 spec:
   ingressClassName: alb
   rules:
